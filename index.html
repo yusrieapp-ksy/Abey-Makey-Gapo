@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Abey Makey Gapo?</title>
+  <meta name="description" content="Cute cozy Malaysian menu randomizer with Apa Kat Dalam Peti Ais matching and clear cooking steps." />
+  <meta name="theme-color" content="#FFF9F0" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Makey Gapo?" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <canvas id="confettiCanvas" aria-hidden="true"></canvas>
+
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="brand">
+        <img src="./icons/icon.svg" alt="Abey Makey Gapo Icon" class="brand-icon" />
+        <div>
+          <h1 class="brand-title">Abey Makey Gapo?</h1>
+          <p class="brand-subtitle" id="greetingText">Good mood, good food ✨</p>
+        </div>
+      </div>
+      <button id="musicToggle" class="icon-btn" type="button" aria-label="Toggle Ambient Music" title="Toggle Ambient Music">
+        <span id="musicIcon">🔇</span>
+      </button>
+    </header>
+
+    <!-- Main Interactive Card -->
+    <main class="main-card">
+      <!-- Mode Switcher -->
+      <div class="mode-switch" role="tablist" aria-label="Mode selection">
+        <button id="tabRandom" class="mode-btn active" role="tab" aria-selected="true" type="button">
+          🎲 Random Pick
+        </button>
+        <button id="tabFridge" class="mode-btn" role="tab" aria-selected="false" type="button">
+          🧊 Apa Kat Dalam Peti Ais?
+        </button>
+      </div>
+
+      <!-- Random Pick Panel -->
+      <section id="panelRandom" class="panel">
+        <p class="panel-hint">Pick a mood or leave all off to spin everything:</p>
+        <div class="pill-group" id="tagPills">
+          <button type="button" class="pill" data-tag="chicken">🐔 Chicken</button>
+          <button type="button" class="pill" data-tag="beef">🥩 Beef</button>
+          <button type="button" class="pill" data-tag="seafood">🦐 Seafood</button>
+          <button type="button" class="pill" data-tag="egg">🥚 Egg / Veggie</button>
+          <button type="button" class="pill" data-tag="spicy">🌶️ Spicy</button>
+          <button type="button" class="pill" data-tag="soupy">🥣 Soupy</button>
+          <button type="button" class="pill" data-tag="quick">⚡ Quick</button>
+          <button type="button" class="pill" data-tag="rice">🍚 Rice</button>
+          <button type="button" class="pill" data-tag="noodles">🍜 Noodles</button>
+        </div>
+      </section>
+
+      <!-- Fridge Mode Panel -->
+      <section id="panelFridge" class="panel hidden">
+        <div class="fridge-header">
+          <p class="panel-hint">Tap what you already have:</p>
+          <label class="basics-toggle">
+            <input type="checkbox" id="assumeBasics" checked />
+            <span>Assume basics</span>
+          </label>
+        </div>
+        <div id="fridgeCategories" class="fridge-categories"></div>
+        <div class="fridge-meta">
+          <span id="selectedCount">0 items selected</span>
+          <button type="button" id="clearFridge" class="text-link">Clear all</button>
+        </div>
+      </section>
+
+      <!-- Bouncing Serving Cloche (Tudung Saji) Stage -->
+      <div class="cloche-stage">
+        <div id="clocheWrap" class="cloche-wrap" aria-live="polite">
+          <div class="sparkles" id="sparkles">
+            <span class="spark s1">✨</span>
+            <span class="spark s2">🌟</span>
+            <span class="spark s3">💛</span>
+            <span class="spark s4">✨</span>
+          </div>
+          <div class="dish-peek" id="dishPeek">🍽️</div>
+          <div class="cloche-dome" id="clocheDome">
+            <div class="cloche-knob"></div>
+            <div class="cloche-body">
+              <div class="kawaii-face">
+                <span class="eye"></span>
+                <span class="smile"></span>
+                <span class="eye"></span>
+              </div>
+              <div class="cheeks">
+                <span></span><span></span>
+              </div>
+            </div>
+          </div>
+          <div class="cloche-plate"></div>
+        </div>
+
+        <button id="spinBtn" class="game-btn" type="button">
+          <span class="game-btn-top" id="spinBtnText">✨ Buka Tudung Saji!</span>
+        </button>
+      </div>
+    </main>
+
+    <!-- Result Card -->
+    <section id="resultSection" class="result-card hidden" aria-live="polite">
+      <div class="result-header">
+        <div class="result-emoji-badge" id="resultEmoji">🍗</div>
+        <div>
+          <span class="result-kicker" id="resultKicker">Today's Pick</span>
+          <h2 class="result-title" id="resultTitle">Ayam Masak Kicap</h2>
+          <div class="result-tags" id="resultMeta"></div>
+        </div>
+      </div>
+
+      <!-- Fridge Match Progress Bar -->
+      <div id="matchBox" class="match-box hidden">
+        <div class="match-label-row">
+          <span id="matchTitle">Match Score</span>
+          <strong id="matchPercent">85%</strong>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="matchBarFill" style="width: 0%"></div>
+        </div>
+        <p class="match-note" id="matchNote"></p>
+      </div>
+
+      <!-- Missing Ingredients ("Kena Beli:") -->
+      <div id="missingBox" class="missing-box hidden">
+        <div class="missing-header">
+          <h3>🛒 Kena Beli (Missing)</h3>
+          <button type="button" id="copyMissingBtn" class="copy-btn">Copy List</button>
+        </div>
+        <ul id="missingList" class="missing-list"></ul>
+      </div>
+
+      <!-- Ingredients Checklist -->
+      <div class="recipe-block">
+        <h3>🧺 Ingredients</h3>
+        <ul id="ingredientsList" class="ingredients-list"></ul>
+      </div>
+
+      <!-- Cooking Steps (Clean Sans-Serif) -->
+      <div class="recipe-block">
+        <h3>👩‍🍳 Cooking Steps</h3>
+        <ol id="stepsList" class="steps-list"></ol>
+      </div>
+
+      <div class="result-actions">
+        <button type="button" id="rerollBtn" class="secondary-btn">🎲 Spin Again</button>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p>Made with warmth for <strong>Abey Makey Gapo?</strong> • Budget-friendly daily menus</p>
+    </footer>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>

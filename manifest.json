@@ -1,0 +1,25 @@
+{
+  "name": "Abey Makey Gapo?",
+  "short_name": "Makey Gapo?",
+  "description": "Cozy game-style Malaysian menu randomizer with Apa Kat Dalam Peti Ais matching and clear cooking steps.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#FFF9F0",
+  "theme_color": "#FFF9F0",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
