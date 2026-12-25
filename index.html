@@ -9,8 +9,8 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Makey Gapo?" />
-  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
-  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
   <link rel="manifest" href="./manifest.json" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -24,7 +24,7 @@
     <!-- Top Header -->
     <header class="topbar">
       <div class="brand">
-        <img src="./icons/icon.svg" alt="Abey Makey Gapo Icon" class="brand-icon" />
+        <img src="./icon.svg" alt="Abey Makey Gapo Icon" class="brand-icon" />
         <div>
           <h1 class="brand-title">Abey Makey Gapo?</h1>
           <p class="brand-subtitle" id="greetingText">Good mood, good food ✨</p>
@@ -40,10 +40,10 @@
       <!-- Mode Switcher -->
       <div class="mode-switch" role="tablist" aria-label="Mode selection">
         <button id="tabRandom" class="mode-btn active" role="tab" aria-selected="true" type="button">
-          🎲 Random Pick
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M9 9h.01M15 15h.01M12 12h.01"/></svg> Random Pick
         </button>
         <button id="tabFridge" class="mode-btn" role="tab" aria-selected="false" type="button">
-          🧊 Apa Kat Dalam Peti Ais?
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="3" width="12" height="18" rx="2"/><path d="M6 10h12M9 6v1M9 13v3"/></svg> Apa Kat Dalam Peti Ais?
         </button>
       </div>
 
@@ -128,9 +128,7 @@
           <span id="matchTitle">Match Score</span>
           <strong id="matchPercent">85%</strong>
         </div>
-        <div class="progress-track">
-          <div class="progress-fill" id="matchBarFill" style="width: 0%"></div>
-        </div>
+        <div class="ring" id="matchRing"></div>
         <p class="match-note" id="matchNote"></p>
       </div>
 
@@ -152,6 +150,8 @@
       <!-- Cooking Steps (Clean Sans-Serif) -->
       <div class="recipe-block">
         <h3>👩‍🍳 Cooking Steps</h3>
+        <p class="panel-hint">Tap each step when it’s done. <strong id="stepCount"></strong></p>
+        <div class="progress-track"><div class="progress-fill" id="stepFill"></div></div>
         <ol id="stepsList" class="steps-list"></ol>
       </div>
 
@@ -165,6 +165,7 @@
     </footer>
   </div>
 
+  <div id="toast" class="toast" role="status"></div>
   <script src="./app.js"></script>
 </body>
 </html>

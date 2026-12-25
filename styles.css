@@ -612,3 +612,21 @@ body {
 }
 
 .hidden { display: none !important; }
+
+.mode-btn .ico { width:18px; height:18px; vertical-align:-4px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; }
+.cloche-wrap { cursor:pointer; }
+.cloche-wrap.reeling .dish-peek { opacity:1; transform:translateY(-88px); transition:none; }
+.cloche-wrap.opened .cloche-dome { opacity:.9; transform:translate(58px,-62px) rotate(32deg) scale(.7); }
+.cloche-wrap.opened .dish-peek { animation:bob 2s ease-in-out 3; }
+@keyframes bob { 50% { translate:0 -8px; } }
+@property --pct { syntax:'<number>'; inherits:true; initial-value:0; }
+.ring { --pct:0; width:96px; height:96px; margin:4px auto; border-radius:50%; transition:--pct .9s ease; background:radial-gradient(closest-side,var(--sage-soft) 70%,transparent 72%), conic-gradient(var(--sage) calc(var(--pct)*1%),#fff 0); }
+.steps-list li { cursor:pointer; transition:opacity .2s; }
+.steps-list li.done { opacity:.45; text-decoration:line-through; }
+.steps-list li::marker { color:var(--peach-dark); font-weight:700; }
+#stepFill { width:0; }
+#resultSection .progress-track { background:var(--line); margin-bottom:12px; }
+.toast { position:fixed; left:50%; bottom:calc(20px + env(safe-area-inset-bottom)); translate:-50% 200%; visibility:hidden; width:max-content; max-width:90vw; background:var(--ink); color:#fff; padding:10px 16px; border-radius:14px; font-size:.88rem; z-index:60; transition:.3s; }
+.toast.show { translate:-50% 0; visibility:visible; }
+button:focus-visible, li:focus-visible { outline:3px solid var(--honey); outline-offset:2px; }
+@media (prefers-reduced-motion:reduce) { *, *::before { animation:none !important; transition:none !important; } #confettiCanvas { display:none; } }

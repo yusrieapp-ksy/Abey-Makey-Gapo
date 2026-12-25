@@ -127,12 +127,32 @@ function launchConfetti() {
   frame();
 }
 
+const ICONS = {ayam:'🍗',telur:'🥚',daging:'🥩',udang:'🦐',sotong:'🦑',ikan_bilis:'🐟',tauhu:'⬜',sosej:'🌭',bawang_merah:'🧅',bawang_besar:'🧅',bawang_putih:'🧄',cili_padi:'🌶️',cili_kisar:'🥫',halia:'🫚',kobis:'🥬',sawi:'🥬',lobak:'🥕',tomato:'🍅',kentang:'🥔',daun_limau:'🍃',serai:'🌿',nasi:'🍚',mee_maggi:'🍜',kicap_manis:'🍶',sos_tiram:'🦪',sos_cili:'🌶️',pes_tomyam:'🍲',kunyit:'🟡',lada_hitam:'⚫',limau:'🍋',minyak:'🛢️',garam:'🧂',gula:'🍬'};
+const PROTEINS = ['chicken', 'beef', 'seafood', 'egg'];
+let lastId = null;
+
+function say(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(say.t);
+  say.t = setTimeout(() => el.classList.remove('show'), 4000);
+}
+
+function choose(list, idOf) {
+  const fresh = list.filter((x) => idOf(x) !== lastId);
+  const from = fresh.length ? fresh : list;
+  const pick = from[Math.floor(Math.random() * from.length)];
+  lastId = idOf(pick);
+  return pick;
+}
+
 // Load Data
 async function loadAppData() {
   const [recipesRes, ingRes, swapsRes] = await Promise.all([
-    fetch('./data/recipes.json'),
-    fetch('./data/ingredients.json'),
-    fetch('./data/swaps.json')
+    fetch('./recipes.json'),
+    fetch('./ingredients.json'),
+    fetch('./swaps.json')
   ]);
   recipes = await recipesRes.json();
   const ingData = await ingRes.json();
@@ -166,7 +186,8 @@ function renderFridgeChecklist() {
       btn.type = 'button';
       btn.className = 'pill';
       btn.dataset.id = item.id;
-      btn.textContent = item.name;
+      btn.textContent = `${ICONS[item.id] || ''} ${item.name}`;
+      btn.setAttribute('aria-pressed', 'false');
       btn.addEventListener('click', () => {
         if (selectedFridge.has(item.id)) {
           selectedFridge.delete(item.id);
@@ -175,6 +196,7 @@ function renderFridgeChecklist() {
           selectedFridge.add(item.id);
           btn.classList.add('selected');
         }
+        btn.setAttribute('aria-pressed', selectedFridge.has(item.id));
         document.getElementById('selectedCount').textContent = `${selectedFridge.size} item${selectedFridge.size === 1 ? '' : 's'} selected`;
       });
       pills.appendChild(btn);
@@ -192,38 +214,39 @@ function getEffectiveOwnedSet() {
   return owned;
 }
 
+// Proteins widen the choice (any of them); moods narrow it (all of them)
+function tagPool() {
+  const picked = [...selectedTags];
+  const prot = picked.filter((t) => PROTEINS.includes(t));
+  const mood = picked.filter((t) => !PROTEINS.includes(t));
+  return recipes.filter((r) =>
+    (!prot.length || prot.some((t) => r.tags.includes(t))) && mood.every((t) => r.tags.includes(t)));
+}
+
 function pickDish() {
   if (currentMode === 'random') {
-    let pool = recipes;
-    if (selectedTags.size > 0) {
-      pool = recipes.filter((r) => [...selectedTags].some((t) => r.tags.includes(t)));
-    }
-    if (pool.length === 0) pool = recipes;
-    const recipe = pool[Math.floor(Math.random() * pool.length)];
+    const recipe = choose(tagPool(), (r) => r.id);
     return { recipe, matchPercent: null, missing: [], matchedCount: 0, fallback: false };
   }
-
-  // Fridge mode (>=80% match prioritized)
   const owned = getEffectiveOwnedSet();
-  const scored = recipes.map((r) => {
-    const matched = r.ingredients.filter((id) => owned.has(id));
-    const missing = r.ingredients.filter((id) => !owned.has(id));
-    const pct = Math.round((matched.length / r.ingredients.length) * 100);
-    return { recipe: r, matchPercent: pct, missing, matchedCount: matched.length };
-  });
-
-  scored.sort((a, b) => b.matchPercent - a.matchPercent);
-  const strongMatches = scored.filter((s) => s.matchPercent >= 80);
-  if (strongMatches.length > 0) {
-    const pick = strongMatches[Math.floor(Math.random() * strongMatches.length)];
-    return { ...pick, fallback: false };
+  // Only dishes that use something you actually tapped
+  const scored = recipes
+    .filter((r) => r.ingredients.some((id) => selectedFridge.has(id)))
+    .map((r) => {
+      const missing = r.ingredients.filter((id) => !owned.has(id));
+      const matchedCount = r.ingredients.length - missing.length;
+      return { recipe: r, missing, matchedCount, matchPercent: Math.round((matchedCount / r.ingredients.length) * 100) };
+    });
+  // The first ingredient in each recipe is the main one; prefer dishes where you have it
+  const withMain = scored.filter((s) => owned.has(s.recipe.ingredients[0]));
+  const candidates = withMain.length ? withMain : scored;
+  let pool = withMain.filter((s) => s.matchPercent >= 80);
+  const fallback = !pool.length;
+  if (fallback) {
+    const top = Math.max(...candidates.map((s) => s.matchPercent));
+    pool = candidates.filter((s) => s.matchPercent === top);
   }
-
-  // Fallback to top-scoring options so user is never stuck
-  const topScore = scored[0].matchPercent;
-  const topPool = scored.filter((s) => s.matchPercent === topScore);
-  const pick = topPool[Math.floor(Math.random() * topPool.length)];
-  return { ...pick, fallback: true };
+  return { ...choose(pool, (s) => s.recipe.id), fallback };
 }
 
 function renderResult(result) {
@@ -264,11 +287,11 @@ function renderResult(result) {
       `Ingredient Match (${matchedCount}/${recipe.ingredients.length})`;
     document.getElementById('matchPercent').textContent = `${matchPercent}%`;
     requestAnimationFrame(() => {
-      document.getElementById('matchBarFill').style.width = `${matchPercent}%`;
+      document.getElementById('matchRing').style.setProperty('--pct', matchPercent);
     });
     document.getElementById('matchNote').textContent = fallback
       ? 'No dish reached 80% yet — showing your closest match!'
-      : 'Great match! You already have most ingredients.';
+      : missing.length ? 'Great match! Just a few things short.' : 'You have everything. Jom masak!';
 
     if (missing.length > 0) {
       missingBox.classList.remove('hidden');
@@ -303,7 +326,7 @@ function renderResult(result) {
     li.appendChild(dot);
 
     const text = document.createElement('span');
-    text.textContent = ingredientNameMap[id] || id;
+    text.textContent = `${ICONS[id] || ''} ${ingredientNameMap[id] || id}`;
     li.appendChild(text);
 
     if (swapsMap[id] && (!owned.has(id) || currentMode === 'random')) {
@@ -320,16 +343,32 @@ function renderResult(result) {
   recipe.steps.forEach((step) => {
     const li = document.createElement('li');
     li.textContent = step;
+    li.tabIndex = 0;
+    const toggle = () => { li.classList.toggle('done'); updateSteps(); };
+    li.addEventListener('click', toggle);
+    li.addEventListener('keydown', (e) => { if (e.key === 'Enter') toggle(); });
     stepsList.appendChild(li);
   });
 
+  updateSteps();
   const resultSection = document.getElementById('resultSection');
   resultSection.classList.remove('hidden');
   resultSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
+function updateSteps() {
+  const all = document.querySelectorAll('#stepsList li').length;
+  const done = document.querySelectorAll('#stepsList li.done').length;
+  document.getElementById('stepFill').style.width = `${all ? (done / all) * 100 : 0}%`;
+  document.getElementById('stepCount').textContent = done === all ? 'Siap! Selamat makan 🎉' : `${done} of ${all} steps done`;
+}
+
 function runSpinAnimation() {
-  if (isSpinning || recipes.length === 0) return;
+  if (isSpinning) return;
+  if (!recipes.length) return say('Menu is not loaded yet. Refresh and try again.');
+  if (currentMode === 'random' && !tagPool().length) return say('No dish has all those moods. Remove one.');
+  if (currentMode === 'fridge' && !recipes.some((r) => r.ingredients.some((id) => selectedFridge.has(id))))
+    return say('Tap at least one main ingredient you have.');
   isSpinning = true;
 
   const spinBtn = document.getElementById('spinBtn');
@@ -341,15 +380,22 @@ function runSpinAnimation() {
   cloche.classList.remove('opened');
   cloche.classList.add('shaking');
 
+  const peek = document.getElementById('dishPeek');
+  document.getElementById('resultSection').classList.add('hidden');
+  const modeAtStart = currentMode;
   let ticks = 0;
   const tickInterval = setInterval(() => {
     playShakeTick(ticks++);
+    peek.textContent = recipes[ticks % recipes.length].emoji;
   }, 150);
+  cloche.classList.add('reeling');
 
   setTimeout(() => {
     clearInterval(tickInterval);
     cloche.classList.remove('shaking');
+    cloche.classList.remove('reeling');
     cloche.classList.add('opened');
+    currentMode = modeAtStart;
     const chosen = pickDish();
     renderResult(chosen);
     playRevealFanfare();
@@ -363,7 +409,7 @@ function runSpinAnimation() {
 
 // Event Wiring
 document.addEventListener('DOMContentLoaded', () => {
-  loadAppData();
+  loadAppData().catch(() => say('Menu could not load. Check that the .json files were uploaded, then refresh.'));
 
   if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('./sw.js').catch(() => {});
@@ -372,14 +418,18 @@ document.addEventListener('DOMContentLoaded', () => {
   // Greeting based on time of day
   const hr = new Date().getHours();
   const greet = hr < 12 ? 'Selamat pagi! Jom pilih sarapan / lunch ✨'
-    : hr < 18 ? 'Selamat petang! Nak masak apa hari ni? ☀️'
+    : hr < 14 ? 'Selamat tengah hari! Lunch apa hari ni? 🍚'
+    : hr < 19 ? 'Selamat petang! Nak masak apa hari ni? ☀️'
     : 'Selamat malam! Jom cari menu sedap 🌙';
   document.getElementById('greetingText').textContent = greet;
 
   document.getElementById('musicToggle').addEventListener('click', toggleAmbientMusic);
 
   document.getElementById('tabRandom').addEventListener('click', () => {
+    if (isSpinning) return;
     currentMode = 'random';
+    document.getElementById('resultSection').classList.add('hidden');
+    document.getElementById('clocheWrap').classList.remove('opened');
     document.getElementById('tabRandom').classList.add('active');
     document.getElementById('tabFridge').classList.remove('active');
     document.getElementById('panelRandom').classList.remove('hidden');
@@ -387,7 +437,10 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   document.getElementById('tabFridge').addEventListener('click', () => {
+    if (isSpinning) return;
     currentMode = 'fridge';
+    document.getElementById('resultSection').classList.add('hidden');
+    document.getElementById('clocheWrap').classList.remove('opened');
     document.getElementById('tabFridge').classList.add('active');
     document.getElementById('tabRandom').classList.remove('active');
     document.getElementById('panelFridge').classList.remove('hidden');
@@ -396,6 +449,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   document.querySelectorAll('#tagPills .pill').forEach((btn) => {
     btn.addEventListener('click', () => {
+      btn.setAttribute('aria-pressed', !selectedTags.has(btn.dataset.tag));
       const tag = btn.dataset.tag;
       if (selectedTags.has(tag)) {
         selectedTags.delete(tag);
@@ -409,17 +463,17 @@ document.addEventListener('DOMContentLoaded', () => {
 
   document.getElementById('clearFridge').addEventListener('click', () => {
     selectedFridge.clear();
-    document.querySelectorAll('#fridgeCategories .pill').forEach((b) => b.classList.remove('selected'));
+    document.querySelectorAll('#fridgeCategories .pill').forEach((b) => { b.classList.remove('selected'); b.setAttribute('aria-pressed', 'false'); });
     document.getElementById('selectedCount').textContent = '0 items selected';
   });
 
+  document.getElementById('clocheWrap').addEventListener('click', runSpinAnimation);
+  document.addEventListener('visibilitychange', () => { if (document.hidden && musicPlaying) toggleAmbientMusic(); });
   document.getElementById('spinBtn').addEventListener('click', runSpinAnimation);
   document.getElementById('rerollBtn').addEventListener('click', runSpinAnimation);
 
   document.getElementById('copyMissingBtn').addEventListener('click', async () => {
-    const text = 'Kena Beli (Abey Makey Gapo?):
-- ' + currentMissingForCopy.join('
-- ');
+    const text = 'Kena Beli (Abey Makey Gapo?):\n- ' + currentMissingForCopy.join('\n- ');
     try {
       await navigator.clipboard.writeText(text);
       const b = document.getElementById('copyMissingBtn');
