@@ -1,6 +1,6 @@
 const PREFIX = 'abey-makey-gapo-';
-const CACHE_NAME = PREFIX + 'v2';
-const ASSETS = ['./','index.html','styles.css','app.js','manifest.json','recipes.json','ingredients.json','swaps.json','icon.svg','icon-192.png','icon-512.png'];
+const CACHE_NAME = PREFIX + 'v3';
+const ASSETS = ['./','index.html','styles.css','app.js','manifest.json','data/recipes.json','data/ingredients.json','data/swaps.json','saji.svg','saji-192.png','saji-512.png'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE_NAME).then((c) => c.addAll(ASSETS)));

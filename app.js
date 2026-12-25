@@ -148,16 +148,21 @@ function choose(list, idOf) {
 }
 
 // Load Data
+// Reads from data/ first, then the main folder
+async function getJson(name) {
+  for (const path of [`./data/${name}`, `./${name}`]) {
+    const res = await fetch(path);
+    if (res.ok) return res.json();
+  }
+  throw new Error(`Missing ${name}`);
+}
+
 async function loadAppData() {
-  const [recipesRes, ingRes, swapsRes] = await Promise.all([
-    fetch('./recipes.json'),
-    fetch('./ingredients.json'),
-    fetch('./swaps.json')
-  ]);
-  recipes = await recipesRes.json();
-  const ingData = await ingRes.json();
+  const [recipeData, ingData, swapData] = await Promise.all(
+    ['recipes.json', 'ingredients.json', 'swaps.json'].map(getJson));
+  recipes = recipeData;
   ingredientsCatalog = ingData.categories;
-  swapsMap = await swapsRes.json();
+  swapsMap = swapData;
 
   ingredientsCatalog.forEach((cat) => {
     cat.items.forEach((item) => {

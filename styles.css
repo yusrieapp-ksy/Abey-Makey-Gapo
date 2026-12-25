@@ -367,6 +367,7 @@ body {
   100% { transform: rotate(-7deg) translateY(-2px); }
 }
 
+.saji { width:184px; display:block; }
 .cloche-wrap.opened .cloche-dome {
   transform: translateY(-64px) rotate(-14deg) scale(0.88);
   opacity: 0.25;
