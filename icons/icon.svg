@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="115" fill="#FFF3E0"/>
+  <circle cx="256" cy="256" r="195" fill="#FFE0B2" opacity="0.55"/>
+  <!-- Cute sparkles -->
+  <path d="M120 130 l8 18 18 8 -18 8 -8 18 -8 -18 -18 -8 18 -8 z" fill="#F6B93B"/>
+  <path d="M392 145 l6 14 14 6 -14 6 -6 14 -6 -14 -14 -6 14 -6 z" fill="#E58E7F"/>
+  <circle cx="145" cy="215" r="7" fill="#A8C69F"/>
+  <circle cx="372" cy="220" r="8" fill="#F6B93B"/>
+  <!-- Top knob -->
+  <circle cx="256" cy="148" r="24" fill="#F4A261"/>
+  <circle cx="249" cy="141" r="7" fill="#FFE5C2" opacity="0.8"/>
+  <!-- Dome / Tudung Saji -->
+  <path d="M116 320 C116 205, 396 205, 396 320 Z" fill="#FF9F87"/>
+  <!-- Dome highlight -->
+  <path d="M150 285 C168 232, 215 212, 250 212" fill="none" stroke="#FFD3C8" stroke-width="14" stroke-linecap="round" opacity="0.7"/>
+  <!-- Cute kawaii eyes & smile on the dome -->
+  <circle cx="212" cy="268" r="10" fill="#5D4037"/>
+  <circle cx="300" cy="268" r="10" fill="#5D4037"/>
+  <circle cx="215" cy="264" r="3.5" fill="#FFFFFF"/>
+  <circle cx="303" cy="264" r="3.5" fill="#FFFFFF"/>
+  <ellipse cx="188" cy="283" rx="12" ry="7" fill="#FF6B6B" opacity="0.45"/>
+  <ellipse cx="324" cy="283" rx="12" ry="7" fill="#FF6B6B" opacity="0.45"/>
+  <path d="M240 278 Q256 296 272 278" fill="none" stroke="#5D4037" stroke-width="6" stroke-linecap="round"/>
+  <!-- Plate base -->
+  <rect x="86" y="320" width="340" height="32" rx="16" fill="#7BAE7F"/>
+  <rect x="116" y="352" width="280" height="16" rx="8" fill="#5D8A61"/>
+</svg>
