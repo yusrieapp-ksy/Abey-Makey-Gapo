@@ -1,1 +1,449 @@
-
+[
+  {
+    "id": "ayam_kicap",
+    "name": "Ayam Masak Kicap Simple",
+    "emoji": "🍗",
+    "time": "20 mins",
+    "tags": [
+      "chicken",
+      "quick",
+      "rice"
+    ],
+    "ingredients": [
+      "ayam",
+      "kicap_manis",
+      "bawang_besar",
+      "bawang_putih",
+      "halia",
+      "kunyit",
+      "minyak",
+      "garam"
+    ],
+    "steps": [
+      "Gaul ayam dengan sedikit garam dan serbuk kunyit, kemudian goreng separuh garing dan ketepikan.",
+      "Tinggalkan sedikit minyak di kuali, tumis bawang putih dan halia hingga naik bau.",
+      "Masukkan bawang besar hiris, kacau hingga layu sedikit.",
+      "Tuang kicap manis dan sedikit air jika mahu berkuah, biar mendidih perlahan.",
+      "Masukkan ayam goreng tadi, gaul rata hingga kuah sedikit pekat dan sedia dihidang."
+    ]
+  },
+  {
+    "id": "ayam_kunyit",
+    "name": "Ayam Goreng Kunyit",
+    "emoji": "🥘",
+    "time": "15 mins",
+    "tags": [
+      "chicken",
+      "quick",
+      "rice"
+    ],
+    "ingredients": [
+      "ayam",
+      "kunyit",
+      "bawang_besar",
+      "lobak",
+      "cili_padi",
+      "minyak",
+      "garam"
+    ],
+    "steps": [
+      "Potong ayam kecil-kecil, gaul dengan serbuk kunyit dan garam.",
+      "Panaskan minyak, goreng ayam hingga garing dan masak sekata.",
+      "Masukkan lobak merah hiris, bawang besar, dan cili padi yang diketuk.",
+      "Kacau laju selama 2 minit hingga sayur sedikit layu tetapi masih rangup.",
+      "Angkat, toskan minyak dan makan panas-panas dengan nasi putih."
+    ]
+  },
+  {
+    "id": "ayam_paprik",
+    "name": "Ayam Paprik Kedai Tomyam",
+    "emoji": "🌶️",
+    "time": "25 mins",
+    "tags": [
+      "chicken",
+      "spicy",
+      "rice"
+    ],
+    "ingredients": [
+      "ayam",
+      "bawang_putih",
+      "bawang_besar",
+      "cili_padi",
+      "sos_tiram",
+      "sos_cili",
+      "daun_limau",
+      "lobak",
+      "kobis",
+      "minyak"
+    ],
+    "steps": [
+      "Tumis bawang putih ketuk dan cili padi hingga wangi.",
+      "Masukkan ayam potong kecil, kacau hingga ayam bertukar warna putih.",
+      "Masukkan sos tiram, sos cili, sedikit air, dan daun limau purut yang dicarik.",
+      "Masukkan lobak merah dan kobis, masak selama 3–4 minit hingga sayur lembut.",
+      "Rasa dan sesuaikan garam jika perlu, kemudian hidangkan panas."
+    ]
+  },
+  {
+    "id": "sup_ayam",
+    "name": "Sup Ayam Hangat",
+    "emoji": "🥣",
+    "time": "30 mins",
+    "tags": [
+      "chicken",
+      "soupy",
+      "rice"
+    ],
+    "ingredients": [
+      "ayam",
+      "bawang_merah",
+      "bawang_putih",
+      "halia",
+      "kentang",
+      "lobak",
+      "minyak",
+      "garam"
+    ],
+    "steps": [
+      "Panaskan sedikit minyak, tumis bawang merah, bawang putih, dan halia hiris hingga wangi.",
+      "Masukkan ayam dan kacau sekejap sehingga bahagian luar ayam masak.",
+      "Tuang air secukupnya dan masukkan kentang serta lobak merah.",
+      "Reneh dengan api sederhana selama 20 minit sehingga kentang empuk.",
+      "Perasakan dengan garam secukup rasa dan sedia dihirup hangat."
+    ]
+  },
+  {
+    "id": "telur_kicap",
+    "name": "Telur Mata Masak Kicap",
+    "emoji": "🍳",
+    "time": "10 mins",
+    "tags": [
+      "egg",
+      "quick",
+      "rice"
+    ],
+    "ingredients": [
+      "telur",
+      "kicap_manis",
+      "bawang_besar",
+      "bawang_putih",
+      "cili_padi",
+      "minyak"
+    ],
+    "steps": [
+      "Goreng telur mata kerbau satu per satu dan ketepikan.",
+      "Tumis bawang putih, bawang besar hiris, dan cili padi hingga layu.",
+      "Tuang kicap manis bersama sedikit air dan biarkan mendidih sekejap.",
+      "Masukkan telur mata tadi, simbah kuah kicap di atas telur.",
+      "Tutup api dan terus hidang bersama nasi panas."
+    ]
+  },
+  {
+    "id": "telur_dadar",
+    "name": "Telur Dadar Bawang Gebu",
+    "emoji": "🥚",
+    "time": "8 mins",
+    "tags": [
+      "egg",
+      "quick",
+      "rice"
+    ],
+    "ingredients": [
+      "telur",
+      "bawang_besar",
+      "cili_padi",
+      "minyak",
+      "garam"
+    ],
+    "steps": [
+      "Pecahkan telur dalam mangkuk, masukkan hirisan bawang besar, cili padi, dan sedikit garam.",
+      "Pukul laju dengan garpu hingga berbuih supaya telur jadi gebu.",
+      "Panaskan minyak agak banyak sedikit supaya tepi telur jadi rangup.",
+      "Tuang bancuhan telur, biar bahagian bawah garing keemasan sebelum terbalikkan.",
+      "Masak lagi 1 minit, angkat dan toskan minyak."
+    ]
+  },
+  {
+    "id": "sambal_telur",
+    "name": "Sambal Telur Pecah / Rebus",
+    "emoji": "🔥",
+    "time": "15 mins",
+    "tags": [
+      "egg",
+      "spicy",
+      "quick",
+      "rice"
+    ],
+    "ingredients": [
+      "telur",
+      "cili_kisar",
+      "bawang_merah",
+      "bawang_putih",
+      "minyak",
+      "garam",
+      "gula"
+    ],
+    "steps": [
+      "Tumis bawang merah dan bawang putih hiris sehingga kekuningan.",
+      "Masukkan cili kisar, tumis perlahan sehingga pecah minyak dan bau wangi.",
+      "Perasakan dengan sedikit garam dan gula secukup rasa.",
+      "Pecahkan telur terus ke dalam sambal (atau masukkan telur rebus yang sudah digoreng sekejap).",
+      "Biarkan telur masak dengan api kecil dan kacau perlahan sebelum dihidang."
+    ]
+  },
+  {
+    "id": "nasi_goreng_kampung",
+    "name": "Nasi Goreng Kampung",
+    "emoji": "🍚",
+    "time": "15 mins",
+    "tags": [
+      "quick",
+      "spicy",
+      "rice",
+      "egg"
+    ],
+    "ingredients": [
+      "nasi",
+      "ikan_bilis",
+      "telur",
+      "bawang_merah",
+      "bawang_putih",
+      "cili_padi",
+      "sawi",
+      "minyak",
+      "garam"
+    ],
+    "steps": [
+      "Goreng ikan bilis hingga garing dan ketepikan separuh untuk taburan.",
+      "Tumbuk atau hiris halus bawang merah, bawang putih, dan cili padi, kemudian tumis hingga wangi.",
+      "Tolak bahan tumis ke tepi, pecahkan telur dan kacau hancur.",
+      "Masukkan nasi sejuk dan sawi, goreng dengan api besar hingga sekata.",
+      "Perasakan dengan garam, tabur ikan bilis garing tadi, dan siap!"
+    ]
+  },
+  {
+    "id": "maggi_goreng",
+    "name": "Maggi Goreng Basah",
+    "emoji": "🍜",
+    "time": "12 mins",
+    "tags": [
+      "quick",
+      "spicy",
+      "noodles",
+      "egg"
+    ],
+    "ingredients": [
+      "mee_maggi",
+      "telur",
+      "bawang_putih",
+      "sawi",
+      "sos_tiram",
+      "sos_cili",
+      "kicap_manis",
+      "minyak"
+    ],
+    "steps": [
+      "Celur mee Maggi dalam air panas separuh masak, toskan dan ketepikan.",
+      "Tumis bawang putih ketuk hingga wangi, kemudian masukkan sawi dan sedikit air.",
+      "Masukkan sos tiram, sos cili, kicap manis, dan separuh perencah Maggi.",
+      "Masukkan mee Maggi dan gaul rata, tolak ke tepi dan pecahkan telur.",
+      "Kacau laju ketika masih sedikit basah dan hidang segera."
+    ]
+  },
+  {
+    "id": "mee_sup",
+    "name": "Mee / Maggi Sup Telur",
+    "emoji": "🥢",
+    "time": "10 mins",
+    "tags": [
+      "quick",
+      "soupy",
+      "noodles",
+      "egg"
+    ],
+    "ingredients": [
+      "mee_maggi",
+      "telur",
+      "bawang_putih",
+      "sawi",
+      "ikan_bilis",
+      "garam",
+      "minyak"
+    ],
+    "steps": [
+      "Tumis bawang putih ketuk bersama segenggam ikan bilis hingga wangi.",
+      "Tuang air secukupnya dan biar hingga mendidih.",
+      "Masukkan mee (dan perencah jika guna Maggi), biar lembut.",
+      "Masukkan sawi dan pecahkan telur ke dalam kuah tanpa dikacau kuat.",
+      "Tutup periuk 2 minit supaya telur masak cantik, rasa garam dan hidang panas."
+    ]
+  },
+  {
+    "id": "daging_blackpepper",
+    "name": "Daging Black Pepper",
+    "emoji": "🥩",
+    "time": "25 mins",
+    "tags": [
+      "beef",
+      "spicy",
+      "rice"
+    ],
+    "ingredients": [
+      "daging",
+      "lada_hitam",
+      "bawang_besar",
+      "bawang_putih",
+      "halia",
+      "sos_tiram",
+      "kicap_manis",
+      "minyak"
+    ],
+    "steps": [
+      "Hiris daging nipis melawan urat supaya cepat empuk.",
+      "Tumis bawang putih dan halia hingga naik bau, kemudian masukkan daging.",
+      "Kacau hingga daging keluar air dan sedikit kering, masukkan sos tiram dan kicap manis.",
+      "Masukkan lada hitam tumbuk kasar dan sedikit air jika terlalu pekat.",
+      "Masukkan bawang besar hiris, kacau hingga layu dan hidangkan."
+    ]
+  },
+  {
+    "id": "udang_kunyit",
+    "name": "Udang Goreng Kunyit",
+    "emoji": "🦐",
+    "time": "12 mins",
+    "tags": [
+      "seafood",
+      "quick",
+      "rice"
+    ],
+    "ingredients": [
+      "udang",
+      "kunyit",
+      "bawang_besar",
+      "bawang_putih",
+      "cili_padi",
+      "minyak",
+      "garam"
+    ],
+    "steps": [
+      "Gaul udang bersih dengan serbuk kunyit dan sedikit garam.",
+      "Panaskan minyak, goreng udang dengan api sederhana 2–3 minit sahaja supaya tak liat.",
+      "Masukkan bawang besar, bawang putih hiris, dan cili padi.",
+      "Kacau rata selama 1–2 minit hingga bawang layu wangi.",
+      "Angkat dan hidangkan segera bersama nasi panas."
+    ]
+  },
+  {
+    "id": "sotong_kunyit",
+    "name": "Sotong Goreng Kunyit",
+    "emoji": "🦑",
+    "time": "12 mins",
+    "tags": [
+      "seafood",
+      "quick",
+      "rice"
+    ],
+    "ingredients": [
+      "sotong",
+      "kunyit",
+      "bawang_besar",
+      "lobak",
+      "cili_padi",
+      "minyak",
+      "garam"
+    ],
+    "steps": [
+      "Toskan sotong betul-betul supaya tidak berair, gaul dengan kunyit dan garam.",
+      "Panaskan minyak dengan api besar, masukkan sotong dan kacau laju 2 minit.",
+      "Masukkan lobak merah hiris, bawang besar, dan cili padi.",
+      "Goreng ringkas 1–2 minit lagi dan terus tutup api supaya sotong kekal lembut.",
+      "Siap untuk dihidangkan!"
+    ]
+  },
+  {
+    "id": "tomyam_ayam",
+    "name": "Tomyam Ayam Campur",
+    "emoji": "🍲",
+    "time": "25 mins",
+    "tags": [
+      "chicken",
+      "soupy",
+      "spicy",
+      "rice"
+    ],
+    "ingredients": [
+      "ayam",
+      "pes_tomyam",
+      "serai",
+      "daun_limau",
+      "bawang_besar",
+      "tomato",
+      "lobak",
+      "limau",
+      "cili_padi",
+      "garam"
+    ],
+    "steps": [
+      "Didihkan air bersama serai yang diketuk dan bawang besar belah empat.",
+      "Masukkan pes tomyam dan ayam, reneh 10 minit hingga ayam masak.",
+      "Masukkan lobak merah, tomato, cili padi ketuk, dan daun limau purut.",
+      "Perasakan dengan garam secukup rasa dan masak lagi 5 minit.",
+      "Tutup api, perah limau nipis untuk rasa masam segar dan sedia dihidang."
+    ]
+  },
+  {
+    "id": "tauhu_sos_tiram",
+    "name": "Tauhu & Sawi Sos Tiram",
+    "emoji": "🥬",
+    "time": "12 mins",
+    "tags": [
+      "egg",
+      "quick",
+      "rice"
+    ],
+    "ingredients": [
+      "tauhu",
+      "sawi",
+      "bawang_putih",
+      "sos_tiram",
+      "kicap_manis",
+      "minyak",
+      "garam"
+    ],
+    "steps": [
+      "Potong tauhu dadu, goreng hingga garing di luar dan ketepikan.",
+      "Tumis bawang putih ketuk hingga kekuningan dan wangi.",
+      "Masukkan batang sawi dahulu, tuang sos tiram, sedikit kicap manis, dan air.",
+      "Masukkan daun sawi dan tauhu goreng tadi, kacau rata 2 minit.",
+      "Sesuaikan rasa dan hidangkan panas bersama nasi."
+    ]
+  },
+  {
+    "id": "sosej_masak_merah",
+    "name": "Sosej Masak Merah Express",
+    "emoji": "🌭",
+    "time": "15 mins",
+    "tags": [
+      "quick",
+      "spicy",
+      "rice"
+    ],
+    "ingredients": [
+      "sosej",
+      "cili_kisar",
+      "sos_cili",
+      "bawang_besar",
+      "bawang_putih",
+      "minyak",
+      "garam",
+      "gula"
+    ],
+    "steps": [
+      "Kelar-kelar sosej dan goreng sekejap dalam kuali, kemudian ketepikan.",
+      "Tumis bawang putih dan bawang besar hiris hingga layu.",
+      "Masukkan cili kisar dan sos cili, kacau hingga sedikit pekat.",
+      "Perasakan dengan sedikit garam dan gula, tambah sedikit air jika perlu.",
+      "Masukkan sosej goreng, gaul rata dan siap untuk dimakan."
+    ]
+  }
+]

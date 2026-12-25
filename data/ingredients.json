@@ -1,0 +1,190 @@
+{
+  "categories": [
+    {
+      "id": "protein",
+      "label": "Proteins",
+      "emoji": "🍗",
+      "items": [
+        {
+          "id": "ayam",
+          "name": "Ayam",
+          "basic": false
+        },
+        {
+          "id": "telur",
+          "name": "Telur",
+          "basic": false
+        },
+        {
+          "id": "daging",
+          "name": "Daging",
+          "basic": false
+        },
+        {
+          "id": "udang",
+          "name": "Udang",
+          "basic": false
+        },
+        {
+          "id": "sotong",
+          "name": "Sotong",
+          "basic": false
+        },
+        {
+          "id": "ikan_bilis",
+          "name": "Ikan Bilis",
+          "basic": false
+        },
+        {
+          "id": "tauhu",
+          "name": "Tauhu",
+          "basic": false
+        },
+        {
+          "id": "sosej",
+          "name": "Sosej / Fishball",
+          "basic": false
+        }
+      ]
+    },
+    {
+      "id": "veggie",
+      "label": "Veggies & Aromatics",
+      "emoji": "🥬",
+      "items": [
+        {
+          "id": "bawang_merah",
+          "name": "Bawang Merah",
+          "basic": false
+        },
+        {
+          "id": "bawang_besar",
+          "name": "Bawang Besar",
+          "basic": false
+        },
+        {
+          "id": "bawang_putih",
+          "name": "Bawang Putih",
+          "basic": true
+        },
+        {
+          "id": "cili_padi",
+          "name": "Cili Padi",
+          "basic": false
+        },
+        {
+          "id": "cili_kisar",
+          "name": "Cili Kisar / Boh",
+          "basic": false
+        },
+        {
+          "id": "halia",
+          "name": "Halia",
+          "basic": false
+        },
+        {
+          "id": "kobis",
+          "name": "Kobis",
+          "basic": false
+        },
+        {
+          "id": "sawi",
+          "name": "Sawi / Kangkung",
+          "basic": false
+        },
+        {
+          "id": "lobak",
+          "name": "Lobak Merah",
+          "basic": false
+        },
+        {
+          "id": "tomato",
+          "name": "Tomato",
+          "basic": false
+        },
+        {
+          "id": "kentang",
+          "name": "Kentang",
+          "basic": false
+        },
+        {
+          "id": "daun_limau",
+          "name": "Daun Limau Purut",
+          "basic": false
+        },
+        {
+          "id": "serai",
+          "name": "Serai",
+          "basic": false
+        }
+      ]
+    },
+    {
+      "id": "pantry",
+      "label": "Carbs, Sauces & Basics",
+      "emoji": "🧂",
+      "items": [
+        {
+          "id": "nasi",
+          "name": "Nasi Sejuk",
+          "basic": false
+        },
+        {
+          "id": "mee_maggi",
+          "name": "Maggi / Mee Kuning",
+          "basic": false
+        },
+        {
+          "id": "kicap_manis",
+          "name": "Kicap Manis",
+          "basic": false
+        },
+        {
+          "id": "sos_tiram",
+          "name": "Sos Tiram",
+          "basic": false
+        },
+        {
+          "id": "sos_cili",
+          "name": "Sos Cili",
+          "basic": false
+        },
+        {
+          "id": "pes_tomyam",
+          "name": "Pes Tomyam",
+          "basic": false
+        },
+        {
+          "id": "kunyit",
+          "name": "Serbuk Kunyit",
+          "basic": true
+        },
+        {
+          "id": "lada_hitam",
+          "name": "Lada Hitam",
+          "basic": true
+        },
+        {
+          "id": "limau",
+          "name": "Limau Nipis / Kasturi",
+          "basic": false
+        },
+        {
+          "id": "minyak",
+          "name": "Minyak Masak",
+          "basic": true
+        },
+        {
+          "id": "garam",
+          "name": "Garam",
+          "basic": true
+        },
+        {
+          "id": "gula",
+          "name": "Gula",
+          "basic": true
+        }
+      ]
+    }
+  ]
+}
